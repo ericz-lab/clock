@@ -38,6 +38,14 @@ icon.svg               panel icon and favicon
 
 - Code, comments, docs and commits in English; UI strings in the dictionary. Commits follow Conventional Commits.
 
+## The system bar
+
+Inside ai-space the page's own header folds away and the panel's one bar stands over the app.
+Every control in the header that the person needs carries `data-space-item` (`="main"` for the main
+action, `="back"` for the way out of what is open), or it cannot be reached there; full screen stays in the page (a browser grants it only to a press there), the language and theme buttons are not marked. Keep the
+`bar.js` line in the page's `<head>` and the `space-bar` listener in `web/app.js`
+(docs/app-spec.md#the-system-bar in ai-space).
+
 ## Commands
 
 ```bash

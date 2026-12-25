@@ -17,6 +17,9 @@
       d.lang = /^zh/i.test(l) ? "zh-CN" : "en";
     })();
   </script>
+  <!-- Inside Space the system bar stands over the page: the header marked data-space-bar folds away, and the
+       controls in it marked data-space-item move into that bar (docs/app-spec.md#the-system-bar in ai-space). -->
+  <script>if (self !== top && /^space-bar /.test(name)) document.write('<script src="/_space/bar.js"><\/script>');</script>
   <link rel="stylesheet" href="/app.css" />
   <script src="/_space/usage.js" defer></script>
   <script src="/_space/feedback.js" defer></script>
@@ -24,28 +27,28 @@
 <body>
   <main id="stage" class="stage" aria-live="off"></main>
 
-  <header id="bar" class="bar">
+  <header id="bar" class="bar" data-space-bar>
     <div class="bar-face">
-      <button class="icon-btn" id="prev" type="button" data-i18n-label="prev">
+      <button class="icon-btn" id="prev" type="button" data-space-item data-i18n-label="prev">
         <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
       </button>
-      <button class="face-name" id="faceName" type="button" data-i18n-label="styles"></button>
-      <button class="icon-btn" id="next" type="button" data-i18n-label="next">
+      <button class="face-name" id="faceName" type="button" data-space-item data-i18n-label="styles"></button>
+      <button class="icon-btn" id="next" type="button" data-space-item data-i18n-label="next">
         <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>
     <div class="bar-tools">
-      <button class="icon-btn world-only" id="addCity" type="button" data-i18n-label="addCity">
+      <button class="icon-btn world-only" id="addCity" type="button" data-space-item data-i18n-label="addCity">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
       </button>
-      <button class="icon-btn" id="world" type="button" aria-pressed="false">
+      <button class="icon-btn" id="world" type="button" data-space-item aria-pressed="false">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z" /></svg>
       </button>
-      <button class="icon-btn" id="openGallery" type="button" data-i18n-label="styles">
+      <button class="icon-btn" id="openGallery" type="button" data-space-item data-i18n-label="styles">
         <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></svg>
       </button>
-      <button class="text-btn" id="h24" type="button" data-i18n-label="h24"></button>
-      <button class="text-btn" id="secs" type="button" data-i18n-label="seconds"></button>
+      <button class="text-btn" id="h24" type="button" data-space-item data-i18n-label="h24"></button>
+      <button class="text-btn" id="secs" type="button" data-space-item data-i18n-label="seconds"></button>
       <button class="icon-btn" id="fullscreen" type="button" data-i18n-label="fullscreen">
         <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
       </button>

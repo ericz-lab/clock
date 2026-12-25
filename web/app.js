@@ -407,6 +407,14 @@ document.getElementById("theme").addEventListener("click", () => {
   renderChrome();
 });
 
+// In the system bar the panel's language and theme hold, and change while the page is open; they are not saved.
+addEventListener("space-bar", e => {
+  state.lang = e.detail.lang;
+  html.lang = state.lang === "zh" ? "zh-CN" : "en";
+  html.dataset.theme = e.detail.theme;
+  rerender();
+});
+
 const fsButton = document.getElementById("fullscreen");
 const canFullscreen = !!document.documentElement.requestFullscreen;
 fsButton.hidden = !canFullscreen;

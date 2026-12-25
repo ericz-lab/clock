@@ -93,6 +93,8 @@ button { font: inherit; color: inherit; }
   transition: opacity 0.5s ease;
 }
 body.idle .bar { opacity: 0; pointer-events: none; }
+/* Inside Space the toolbar is in Space's own bar, except full screen: a browser grants it only to a press in the page. */
+[data-bar="space"] #fullscreen { visibility: visible; position: fixed; top: 12px; right: 16px; }
 body.idle { cursor: none; }
 .bar-face, .bar-tools { display: flex; align-items: center; gap: 6px; }
 
